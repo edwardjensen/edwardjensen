@@ -1,0 +1,4 @@
+# Baseline files this repo keeps as its own (here: does without), one per line with its reason. See github-baselines README, "Keeping a file as the repo's own".
+.github/copilot-instructions.md # retired 2026-12-01: Copilot isn't used here, and CLAUDE.md is the one spec for every tool
+.github/rulesets/release-tags-create.json # not used: nothing in this repo is tagged as a release
+.github/rulesets/release-tags-immutable.json # not used: nothing in this repo is tagged as a release
