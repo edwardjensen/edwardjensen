@@ -6,24 +6,25 @@ I think of technology—including AI—as tools in a toolbox, not the toolbox it
 
 ## What is here
 
-- [edwardjensen-net-astro](https://github.com/edwardjensen/edwardjensen-net-astro) — The code behind my blog, running on Astro and deployed via Cloudflare Workers.
+The code behind [edwardjensen.net](https://www.edwardjensen.net/) is private. The pinned repositories below are the public side: small utilities and experiments, mostly around AI, accessibility and the command line.
 
 ## Recent writing
 
 <!-- BLOG-POSTS:START -->
-**[YOUR ROUTER IS NOT BANNED (YET)](https://www.edwardjensen.net/posts/2026/2026-03/your-router-is-not-banned-yet) (24 March 2026)**
+**[Four Forces at Once](https://www.edwardjensen.net/posts/2026/2026-10/four-forces-at-once)** (22 October 2026)
 
-**[AN OPEN LETTER FROM EDDIE](https://www.edwardjensen.net/posts/2026/2026-01/an-open-letter-from-eddie) (25 January 2026)**
+**[Your Router Is Not Banned (Yet)](https://www.edwardjensen.net/posts/2026/2026-03/your-router-is-not-banned-yet)** (24 March 2026)
 
-**[BLOGGING AS BORING](https://www.edwardjensen.net/posts/2026/2026-01/blogging-as-boring) (17 January 2026)**
+**[An Open Letter from Eddie](https://www.edwardjensen.net/posts/2026/2026-01/an-open-letter-from-eddie)** (25 January 2026)
 
-**[ON SAINT PAUL: THE SKYWAYS](https://www.edwardjensen.net/posts/2026/2026-01/on-saint-paul-the-skyways) (2 January 2026)**
+**[Blogging as boring](https://www.edwardjensen.net/posts/2026/2026-01/blogging-as-boring)** (17 January 2026)
 
-**[HAPPY NEW YEAR 2026](https://www.edwardjensen.net/posts/2026/2026-01/happy-new-year-2026) (1 January 2026)**
+**[On Saint Paul: The Skyways](https://www.edwardjensen.net/posts/2026/2026-01/on-saint-paul-the-skyways)** (2 January 2026)
 <!-- BLOG-POSTS:END -->
 
 ## Where to find me
 
-- Blog: [edwardjensen.net](https://www.edwardjensen.net/)
+- Website: [edwardjensen.net](https://www.edwardjensen.net/) (essays, working notes and photographs)
+- Feed: [edwardjensen.net/feed.xml](https://www.edwardjensen.net/feed.xml)
 - LinkedIn: [linkedin.com/in/edwardjensen](https://www.linkedin.com/in/edwardjensen)
 - Bluesky: [@edwardjensen.net](https://bsky.app/profile/edwardjensen.net)

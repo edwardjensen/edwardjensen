@@ -35,16 +35,10 @@ def generate_posts_markdown(items, max_posts=MAX_POSTS):
     """Generate markdown list of recent posts."""
     entries = []
     for item in items[:max_posts]:
-        title = item["title"].upper()
+        title = item["title"]
         url = item["url"]
         date = format_date(item["date_published"])
-        excerpt = item.get("post_excerpt", "")
-        
-        entry = f"**[{title}]({url}) ({date})**"
-        if excerpt:
-            entry += f"\n_{excerpt}_"
-        
-        entries.append(entry)
+        entries.append(f"**[{title}]({url})** ({date})")
     
     return "\n\n".join(entries)
 
