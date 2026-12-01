@@ -2,7 +2,7 @@
 
 > **Standing instruction: keep this file current.** It describes this repo **as it is now**, in one file. Every change that alters what's written here updates it **in the same PR**; a stale spec is a bug, so if you find it wrong, fix it before continuing. Unbuilt things are marked *(planned)*. Lessons go in as rules, in the PR that learned them.
 
-**Last updated:** 2026-12-01 (the "Protect main" ruleset made lighter, with no PR rule, no required check and no bypass, because GitHub refused the GitHub Actions app as a bypass actor on a personal-account repo. Earlier: retrofitted to github-baselines v16 in #2: this spec, the `ci` check, Dependabot for Actions, the GitHub rules as code, and the refresh committing through the API. Earlier the same day, #1: the README brought in line with edwardjensen.net v15 and the schedule given a keepalive)
+**Last updated:** 2026-12-01 (`.github/copilot-instructions.md` retired; it and the two unused release-tag rulesets are listed in `.baseline-skip`. Earlier the same day: the "Protect main" ruleset made lighter, with no PR rule, no required check and no bypass, because GitHub refused the GitHub Actions app as a bypass actor on a personal-account repo. Earlier: retrofitted to github-baselines v16 in #2: this spec, the `ci` check, Dependabot for Actions, the GitHub rules as code, and the refresh committing through the API. Earlier the same day, #1: the README brought in line with edwardjensen.net v15 and the schedule given a keepalive)
 
 ## What edwardjensen is
 
@@ -59,6 +59,8 @@ No tests: run the script locally and read the diff (five essays, newest first, i
 ## Rules specific to this repo
 
 - **Issues and the board:** this repo's own work goes in its issues (working agreement §3 says where everything else goes); the project board is *Homelab*.
+- **No Copilot instructions file:** `.github/copilot-instructions.md` was retired on 2026-12-01 and is listed in `.baseline-skip`, so a `--seed` sync doesn't bring it back. Claude Code reads this file, and other agents read `AGENTS.md`, which points here. Instructions for any tool go in this file, not in a tool-specific copy.
+- **No release-tag rulesets:** nothing here is tagged as a release, so `.baseline-skip` also lists `release-tags-create.json` and `release-tags-immutable.json`; "Protect main" is the repo's only ruleset.
 - **Overrides working agreement §4 (the `main` ruleset) in part:** "Protect main" here enforces only no deletion, no force push and signed commits. It has no PR rule, no required `ci` check and no bypass, so `update-readme.yml` can commit the refreshed README straight to `main` (its contents-API commits are signed by GitHub, so they pass). Every other change still goes through a PR by the working agreement, though GitHub doesn't enforce it here. Only that workflow commits to `main` directly, and only `README.md`. Eddie chose this on 2026-12-01, after GitHub refused the GitHub Actions app as a bypass actor ("must be part of the ruleset source or owner organization": app bypass needs an organization), and over running his own GitHub App or opening a PR for each new essay.
 - **Keep the markers:** `update_readme.py` writes only between `<!-- BLOG-POSTS:START -->` and `<!-- BLOG-POSTS:END -->`, and the keepalive needs the `<!-- KEEPALIVE: YYYY-MM-DD -->` line. An edit to the README keeps all three.
 - **The feed's shape comes from edwardjensen.net:** the script reads `title`, `url` and `date_published` from each item. If the site's feed changes, change the script in the same PR that notices.
