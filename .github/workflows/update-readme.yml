@@ -29,7 +29,7 @@ jobs:
         env:
           SITE_JSON_FEED: ${{ vars.SITE_JSON_FEED }}
 
-      # Commits through the contents API, so GitHub signs them; the GitHub Actions app is the "Protect main" ruleset's one bypass actor (see CLAUDE.md).
+      # Commits through the contents API, so GitHub signs them and they pass the "Protect main" ruleset, which here has no PR rule (see CLAUDE.md).
       # GitHub disables a scheduled workflow after 60 days without a commit, so when no new post has landed for 50 days the KEEPALIVE date in the README is bumped instead.
       - name: Commit the README
         env:
