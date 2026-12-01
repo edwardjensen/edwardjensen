@@ -1,0 +1,11 @@
+[
+  { "name": "parking-lot", "color": "c5def5", "description": "Loose ends to tie up later, with the findings written in" },
+  { "name": "decision", "color": "d4c5f9", "description": "❓ An open decision to make (may need a decision record)" },
+  { "name": "urgent", "color": "e11d21", "description": "🚨 Do first" },
+  { "name": "deps", "color": "c5def5", "description": "Dependency updates (Dependabot and by hand)" },
+  { "name": "docs", "color": "0075ca", "description": "Docs, records and the repo's CLAUDE.md" },
+  { "name": "security", "color": "b60205", "description": "Credentials, access and hardening" },
+  { "name": "health", "color": "2da44e", "description": "Monitoring and alerting: checks, metrics, dashboards, alert rules" },
+  { "name": "content", "color": "0e8a16", "description": "The README's copy and links" },
+  { "name": "refresh", "color": "fbca04", "description": "The daily refresh: the feed it reads, the script and the workflow" }
+]

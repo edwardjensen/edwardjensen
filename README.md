@@ -28,3 +28,5 @@ The code behind [edwardjensen.net](https://www.edwardjensen.net/) is private. Th
 - Feed: [edwardjensen.net/feed.xml](https://www.edwardjensen.net/feed.xml)
 - LinkedIn: [linkedin.com/in/edwardjensen](https://www.linkedin.com/in/edwardjensen)
 - Bluesky: [@edwardjensen.net](https://bsky.app/profile/edwardjensen.net)
+
+<!-- KEEPALIVE: 2026-12-01 -->

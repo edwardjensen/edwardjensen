@@ -1,0 +1,33 @@
+# The usual shape of an issue: what and why, where the context is, the first safe stopping point and a checkable "done when". Area labels are added per issue; see .github/labels.json.
+name: Task
+description: A piece of work, with its first safe stopping point and a checkable "done when"
+title: "[the outcome in a few words]"
+body:
+  - type: textarea
+    id: what-and-why
+    attributes:
+      label: What and why
+      description: What needs doing, and why it matters now.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Links to the records, decisions, issues or PRs that hold the background, so nobody has to rediscover it.
+    validations:
+      required: false
+  - type: textarea
+    id: stopping-point
+    attributes:
+      label: If you start, work at least to
+      description: The first point where stopping leaves everything stable and the work so far useful on its own. If there's no safe point short of "done when", the issue is too big; split it.
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: Checkable conditions; the issue finishes here, and loose ends go to a parking-lot issue.
+    validations:
+      required: true

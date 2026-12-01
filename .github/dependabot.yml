@@ -1,0 +1,26 @@
+# Dependabot for a repo that builds no app: GitHub Actions only. The sync script copies this file as .github/dependabot.yml. Fill in: add an entry, in the same shape, for any other manifest the repo has (scripts/ci/check-dependabot-coverage.py in the ci job fails a PR that leaves one uncovered).
+# - Weekly, Monday 09:00 Central, minor and patch updates in one grouped PR; a version waits three days after its release (cooldown).
+# - Major versions are ignored and bumped by hand in their own PR, with the changelog read. The ignore applies to version updates only: CVE security updates (on through .github/repository.json) are not affected by it or by the cooldown.
+# - No auto-merge: Eddie reads and merges each PR, and CI must pass on it with no repository secrets (Dependabot PRs get none).
+# - Actions are pinned to a full commit SHA with a # vX.Y.Z comment, which Dependabot moves together. Tools pinned by version and checksum in the workflow (gitleaks, shellcheck) are bumped by hand, and the repo's CLAUDE.md says so.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: cron
+      cronjob: "0 9 * * 1"
+      timezone: America/Chicago
+    cooldown:
+      default-days: 3
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
+    labels:
+      - deps
+    commit-message:
+      prefix: "Bump"
