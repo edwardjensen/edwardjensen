@@ -1,0 +1,96 @@
+# CI for a repo that builds no app. The sync script copies this file, or ci.yml for an app repo, as .github/workflows/ci.yml; never keep both, since each has a job named ci. Nothing to fill in; add a step (not a job) for anything else the repo needs checked.
+#
+# ONE job, on purpose: Actions bills every job rounded up to a whole minute. `ci` is the one required status check in .github/rulesets/main.json, so it must always report: what can be skipped is decided inside the job, never with `paths-ignore`, which would leave the required check unreported and the PR blocked. A manual dispatch always runs everything.
+# - The gate: ShellCheck runs only when a PR touches a *.sh file or this workflow. Everything else is cheap and always runs, because a secret or a broken link can be in any file.
+# - shellcheck: every tracked *.sh passes ShellCheck at its default severity; fix a finding or add a commented `# shellcheck disable=` on its line.
+# - gitleaks: no credential anywhere in the repo's history (findings redacted in the log).
+# - docs: scripts/ci/check-docs.py: relative links resolve, and no record holds an open `- [ ]` box.
+# - Dependabot coverage: scripts/ci/check-dependabot-coverage.py fails when a manifest isn't covered by .github/dependabot.yml.
+# - GitHub rules: scripts/ci/check-repo-rules.py checks .github/rulesets/, repository.json, environments/ and labels.json parse, and that every required check is a pull-request job.
+# It passes with NO repository secrets (Dependabot PRs get none). Actions are pinned to a full commit SHA with a # vX.Y.Z comment, which Dependabot moves; gitleaks and shellcheck are pinned by version and SHA-256 and bumped by hand (the repo's CLAUDE.md says so).
+
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+      SHELLCHECK_VERSION: "0.11.0"
+      SHELLCHECK_SHA256: "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+    steps:
+      # Renamed files count under their old path too. If the file list can't be read, everything runs.
+      - name: Does the PR touch a shell script?
+        id: filter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "shell=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)'); then
+            printf '%s\n' "$files"
+            if printf '%s\n' "$files" | grep -qE '(\.sh$|^\.github/workflows/ci\.yml$)'; then shell=true; else shell=false; fi
+          else
+            echo "::warning::Couldn't list the PR's files, so everything runs"
+            shell=true
+          fi
+          echo "shell=$shell"
+          echo "shell=$shell" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the repository (full history, for gitleaks)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install shellcheck (pinned version, checksum verified)
+        if: steps.filter.outputs.shell == 'true'
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/shellcheck.tar.xz" "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          echo "${SHELLCHECK_SHA256}  $RUNNER_TEMP/shellcheck.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/shellcheck.tar.xz" -C "$RUNNER_TEMP" --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+
+      - name: ShellCheck every tracked shell script
+        if: steps.filter.outputs.shell == 'true'
+        run: git ls-files -z '*.sh' | xargs -0 --no-run-if-empty "$RUNNER_TEMP/shellcheck"
+
+      - name: Install gitleaks (pinned version, checksum verified)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+
+      - name: gitleaks over the whole history
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose --exit-code 1 .'
+
+      - name: Docs follow the rules
+        run: python3 scripts/ci/check-docs.py
+
+      - name: Dependabot covers every manifest
+        run: python3 scripts/ci/check-dependabot-coverage.py
+
+      # Always runs (cheap, and .github/ is skipped by the gate): the GitHub rules kept as code parse, and every check a ruleset requires is a pull-request job, so a rename can't leave the ruleset demanding a check that never reports.
+      - name: GitHub rules kept as code
+        run: python3 scripts/ci/check-repo-rules.py

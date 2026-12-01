@@ -29,18 +29,19 @@ jobs:
         env:
           SITE_JSON_FEED: ${{ vars.SITE_JSON_FEED }}
 
-      # GitHub disables a scheduled workflow after 60 days without a commit to the repo.
-      # When no new post has landed for 50 days, an empty commit keeps the schedule alive.
-      - name: Commit and push changes
+      # Commits through the contents API, so GitHub signs them; the GitHub Actions app is the "Protect main" ruleset's one bypass actor (see CLAUDE.md).
+      # GitHub disables a scheduled workflow after 60 days without a commit, so when no new post has landed for 50 days the KEEPALIVE date in the README is bumped instead.
+      - name: Commit the README
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          if ! git diff --staged --quiet; then
-            git commit -m "Update README with recent blog posts"
+          if ! git diff --quiet README.md; then
+            message="Update README with recent blog posts"
           elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $(( 50 * 86400 )) ]; then
-            git commit --allow-empty -m "Keep the scheduled README refresh alive"
+            sed -i "s/<!-- KEEPALIVE: [0-9-]* -->/<!-- KEEPALIVE: $(date -u +%F) -->/" README.md
+            git diff --quiet README.md && { echo "::error::README.md has no KEEPALIVE marker"; exit 1; }
+            message="Keep the scheduled README refresh alive"
           else
             exit 0
           fi
-          git push
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/README.md" -f message="$message" -f content="$(base64 -w0 README.md)" -f sha="$(git rev-parse HEAD:README.md)" -f branch="$GITHUB_REF_NAME" --silent
