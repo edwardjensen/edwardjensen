@@ -11,6 +11,8 @@ The code behind [edwardjensen.net](https://www.edwardjensen.net/) and most of wh
 ## Recent writing
 
 <!-- BLOG-POSTS:START -->
+**[The Forcing Function Arrived](https://www.edwardjensen.net/posts/2026/2026-12/forcing-function-arrived)** (3 December 2026)
+
 **[Four Forces at Once](https://www.edwardjensen.net/posts/2026/2026-10/four-forces-at-once)** (22 October 2026)
 
 **[Your Router Is Not Banned (Yet)](https://www.edwardjensen.net/posts/2026/2026-03/your-router-is-not-banned-yet)** (24 March 2026)
@@ -18,8 +20,6 @@ The code behind [edwardjensen.net](https://www.edwardjensen.net/) and most of wh
 **[An Open Letter from Eddie](https://www.edwardjensen.net/posts/2026/2026-01/an-open-letter-from-eddie)** (25 January 2026)
 
 **[Blogging as boring](https://www.edwardjensen.net/posts/2026/2026-01/blogging-as-boring)** (17 January 2026)
-
-**[On Saint Paul: The Skyways](https://www.edwardjensen.net/posts/2026/2026-01/on-saint-paul-the-skyways)** (2 January 2026)
 <!-- BLOG-POSTS:END -->
 
 ## Where to find me
